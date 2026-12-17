@@ -13,15 +13,12 @@
 # end of the command line.
 #
 # This file must be executable.
-
 dunst &
 xscreensaver --no-splash &
 dbus-update-activation-environment --all &
 /usr/libexec/polkit-kde-authentication-agent-1 &
 blueman-applet &
 keepassxc &
-nextcloud &
-
 OS="$(uname)"
 if [ "$OS" == "FreeBSD" ]; then
 	protonmail-bridge -n &

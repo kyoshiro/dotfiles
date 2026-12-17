@@ -23,14 +23,18 @@
     AlwaysUserIcon = No;
     EmulateAppIcon = Yes;
   };
-  thunderbird.Thunderbird = {
-    Icon = thunderbird.png;
-  };
   gimp.Gimp = {
     Icon = gimp.png;
   };
   thunderbird.Thunderbird = {
     Icon = thunderbird.png;
+  };
+  com.microsoft.vscode.com.microsoft.VSCode = {
+    AlwaysUserIcon = No;
+    EmulateAppIcon = Yes;
+  };
+  groupLeader.WPrefs = {
+    Icon = groupLeader.WPrefs.xpm;
   };
   keepassxc.KeePassXC = {
     Icon = keepassxc.KeePassXC.xpm;
@@ -38,19 +42,12 @@
   arandr. = {
     Icon = GNUterm.xpm;
   };
-  com.microsoft.vscode.com.microsoft.VSCode = {
-    AlwaysUserIcon = No;
-    EmulateAppIcon = Yes;
-  };
   Navigator.firefox = {
     AlwaysUserIcon = No;
     EmulateAppIcon = Yes;
-    Icon = Navigator.firefox.xpm;
+    Icon = firefox.png;
   };
   GWorkspace.GNUstep = {
     Icon = GWorkspace.GNUstep.xpm;
-  };
-  groupLeader.WPrefs = {
-    Icon = groupLeader.WPrefs.xpm;
   };
 }

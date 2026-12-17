@@ -84,6 +84,7 @@ if [ $failsafe = "yes" ]; then
 	#exec dbus-launch awesome
 	#exec dbus-launch i3
 	#exec dbus-launch gnome-session
+	xbindkeys
 	setxkbmap -layout us -variant intl
 	autorandr --change
 	sleep 0.5
