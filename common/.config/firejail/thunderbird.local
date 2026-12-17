@@ -1,0 +1,33 @@
+# Make thunderbird singleton
+name thunderbird
+
+#x11 xephyr
+# These lines are needed to allow Firefox to load your profile when clicking a link in an email
+noblacklist ${HOME}/.mozilla
+whitelist ${HOME}/.mozilla/firefox/profiles.ini
+read-only ${HOME}/.mozilla/firefox/profiles.ini
+# the firefox launcher is a shell script
+include allow-bin-sh.inc
+# only if thunderbird.profile uses private-bin
+# private-bin firefox,sh
+# hand the URL to the running Firefox over D-Bus
+ignore dbus-user none
+dbus-user filter
+dbus-user.talk org.mozilla.firefox.*
+whitelist ${HOME}/.thunderbird
+whitelist ${HOME}/Downloads
+whitelist /usr/share/icons
+# Whitelist the AT-SPI accessibility socket directory
+noblacklist ${RUNUSER}/at-spi
+whitelist ${RUNUSER}/at-spi
+# Allow glycin image loaders and bubblewrap (bwrap) inside Firejail
+noblacklist /usr/share/glycin-loaders
+whitelist /usr/share/glycin-loaders
+
+noblacklist ${PATH}/bwrap
+noblacklist /proc/sys/kernel/overflowuid
+noblacklist /proc/sys/kernel/overflowgid
+ignore apparmor
+ignore seccomp
+novideo
+nosound

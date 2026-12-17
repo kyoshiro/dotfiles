@@ -1,0 +1,32 @@
+# Make spotify singleton
+name spotify
+
+#x11 xephyr
+noblacklist /usr/share/spotify
+whitelist /usr/share/spotify
+
+# common /usr/share paths (glib schemas, icons, fonts, themes...)
+include whitelist-usr-share-common.inc
+include whitelist-runuser-common.inc
+
+env NO_AT_BRIDGE=1
+# Whitelist KeePassXC native messaging files
+noblacklist ${RUNUSER}/utmp
+whitelist ${RUNUSER}/utmp
+noblacklist ${RUNUSER}/app
+mkdir ${RUNUSER}/app/org.keepassxc.KeePassXC
+whitelist ${RUNUSER}/app/org.keepassxc.KeePassXC
+
+whitelist /usr/share/icons
+whitelist /tmp/kpxc_server
+
+ignore netfilter
+ignore dbus-user none
+dbus-user filter
+dbus-user.own org.mpris.MediaPlayer2.spotify
+dbus-user.talk org.freedesktop.Notifications
+
+caps.drop all
+nonewprivs
+noroot
+seccomp

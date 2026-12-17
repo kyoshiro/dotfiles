@@ -1,0 +1,46 @@
+# Block all network access
+net none
+# Allow KeePassXC to see host PIDs in /proc so it can identify the requesting app
+ignore hidepid
+
+# Whitelist password vault folder, config, and browser integration sockets
+
+# Ensure KeePassXC config and cache directories exist on the host and persist
+noblacklist ${HOME}/.cache
+whitelist ${HOME}/.cache/keepassxc
+noblacklist ${HOME}/.config
+whitelist ${HOME}/.config/keepassxc
+noblacklist ${HOME}/.ssh
+whitelist ${HOME}/.ssh/keys/
+whitelist ${HOME}/.ssh/agent/
+noblacklist ${HOME}/.mozilla
+whitelist ${HOME}/.mozilla
+noblacklist ${RUNUSER}/app
+whitelist /run/user/$UID/app/org.keepassxc.KeePassXC
+whitelist /tmp/kpxc_server
+noblacklist ${HOME}/Nextcloud
+whitelist ${HOME}/Nextcloud
+include whitelist-common.inc
+
+ignore nodbus
+dbus-user filter
+dbus-system filter
+dbus-user.own org.freedesktop.secrets
+dbus-user.talk org.freedesktop.Notifications
+dbus-system.talk net.reactivated.Fprint
+dbus-user.talk org.freedesktop.secrets
+dbus-system.talk org.freedesktop.PolicyKit1
+dbus-system.call org.freedesktop.PolicyKit1=org.freedesktop.PolicyKit1.*
+dbus-system.broadcast org.freedesktop.PolicyKit1=org.freedesktop.PolicyKit1.*
+ignore machine-id
+ignore private-dev
+ignore nou2f
+noblacklist /sys/bus/usb
+noblacklist /sys/devices
+noblacklist /dev/bus/usb
+
+
+caps.drop all
+nonewprivs
+ignore noroot
+seccomp

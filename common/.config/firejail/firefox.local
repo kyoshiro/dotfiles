@@ -1,0 +1,61 @@
+# Make firefox singleton
+name firefox
+# Isolate X11 display using Xephyr (remove this line if you need host clipboard/drag-and-drop)
+# x11 xephyr
+env NO_AT_BRIDGE=1
+# Whitelist Downloads, Firefox profile, and KeePassXC native messaging files
+noblacklist ${HOME}/Downloads
+whitelist ${HOME}/Downloads
+noblacklist ${RUNUSER}/app
+mkdir ${RUNUSER}/app/org.keepassxc.KeePassXC
+whitelist ${RUNUSER}/app/org.keepassxc.KeePassXC
+noblacklist ${HOME}/.thunderbird
+whitelist ${HOME}/.thunderbird/profiles.ini
+read-only ${HOME}/.thunderbird/profiles.ini
+whitelist /usr/share/icons
+whitelist /tmp/kpxc_server
+# Ensure native messaging host config is accessible
+noblacklist ${HOME}/.mozilla/native-messaging-hosts
+whitelist ${HOME}/.mozilla/native-messaging-hosts
+include whitelist-common.inc
+# Add the next line to your firefox.local to enable native notifications.
+ignore nodbus
+dbus-user filter
+# Whitelist the AT-SPI accessibility socket directory
+noblacklist ${RUNUSER}/at-spi
+whitelist ${RUNUSER}/at-spi
+# Allow glycin image loaders and bubblewrap (bwrap) inside Firejail
+noblacklist /usr/libexec
+noblacklist ${HOME}/.cache/glycin
+mkdir ${HOME}/.cache/glycin
+whitelist ${HOME}/.cache/glycin
+noblacklist /usr/share/glycin-loaders
+whitelist /usr/share/glycin-loaders
+noblacklist /usr/libexec/glycin-loaders/2+/glycin-svg
+whitelist /usr/libexec/glycin-loaders/2+/glycin-svg
+# Allow talking to the accessibility bus (if dbus-user filter is active)
+dbus-user.talk org.a11y.Bus
+dbus-user.talk org.a11y.atspi.Registry
+dbus-user.talk org.freedesktop.Notifications
+# Add the next line to your firefox.local to allow inhibiting screensavers.
+dbus-user.talk org.freedesktop.ScreenSaver
+# Add the next lines to your firefox.local for plasma browser integration.
+dbus-user.own org.mpris.MediaPlayer2.plasma-browser-integration
+#dbus-user.talk org.kde.JobViewServer
+#dbus-user.talk org.kde.kuiserver
+# Add the next line to your firefox.local to allow screen sharing under wayland.
+dbus-user.own org.mozilla.*
+dbus-user.own org.mozilla.firefox.*
+dbus-user.own org.mozilla.firefox_ZGVmYXVsdC1yZWxlYXNl
+dbus-user.talk org.freedesktop.portal.Desktop
+dbus-user.talk org.freedesktop.portal.FileChooser
+dbus-user.talk org.freedesktop.Notifications
+dbus-user.talk org.freedesktop.ScreenSaver
+# Keep audio/video enabled for web calls; comment out if unused
+# novideo
+# nosound
+noblacklist ${PATH}/bwrap
+noblacklist /proc/sys/kernel/overflowuid
+noblacklist /proc/sys/kernel/overflowgid
+ignore apparmor
+ignore seccomp

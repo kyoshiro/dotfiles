@@ -1,0 +1,69 @@
+# Make Teams-for-Linux singleton
+name teams-for-linux
+
+# These lines are needed to allow Firefox to load your profile when clicking a link in an email
+# noblacklist ${HOME}/.mozilla
+# whitelist ${HOME}/.mozilla
+# whitelist ${HOME}/.mozilla/firefox/profiles.ini
+# read-only ${HOME}/.mozilla/firefox/profiles.ini
+
+# Persistent isolated home folder so login sessions survive restarts
+
+# Allow host X11 (required for screen sharing), webcam, and mic
+# Do NOT add x11 xephyr, novideo, or nosound here
+# Ignore existing D-Bus blocks from the base profile
+# Allow Chromium/Electron internal sandbox & namespace creation
+ignore noroot
+ignore nonewprivs
+ignore seccomp
+ignore seccomp.drop
+
+# Ensure /dev/shm is available for Chromium shared memory
+ignore noexec /dev/shm
+noblacklist /dev/shm
+
+# Allow webcam (/dev/video*) and microphone/audio devices
+ignore novideo
+ignore nosound
+
+# Whitelist PipeWire and PulseAudio sockets in /run/user/$UID
+noblacklist ${RUNUSER}/pipewire-0
+noblacklist ${RUNUSER}/pulse
+whitelist ${RUNUSER}/pipewire-0
+whitelist ${RUNUSER}/pulse
+
+# Allow D-Bus portal access (required for PipeWire screen/camera negotiation on Wayland)
+ignore nodbus
+dbus-user filter
+#ignore dbus-user
+dbus-user.talk org.freedesktop.portal.Desktop
+dbus-user.talk org.freedesktop.portal.OpenURI
+dbus-user.talk org.freedesktop.portal.Camera
+# Enable filtered session D-Bus (requires xdg-dbus-proxy installed)
+dbus-user.own org.mpris.MediaPlayer2.teams-for-linux.*
+dbus-user.talk org.freedesktop.Notifications
+dbus-user.talk org.kde.StatusNotifierWatcher
+dbus-user.talk org.freedesktop.ScreenSaver
+dbus-user.talk org.mozilla.firefox.*
+
+# allow the FIDO2 helper programs (only needed if the profile uses private-bin)
+private-bin fido2-cred,fido2-assert,fido2-token,which,sh
+
+# Allow standard shell utilities needed by xdg-open's generic/WMaker path
+private-bin awk,gawk,mawk,basename,cat,cut,dirname,env,grep,egrep,fgrep,head,id,ls,mkdir,mv,readlink,rm,sed,sh,bash,sort,tail,tr,uname,wc,which
+
+# Allow xdg-utils and Firefox
+private-bin firefox,xdg-open,xdg-mime,xdg-settings,gdbus,dbus-send
+
+# Force xdg-open generic mode to use Firefox immediately
+env BROWSER=firefox
+
+# Expose your MIME defaults
+whitelist ${HOME}/.config/mimeapps.list
+
+private-bin bwrap
+
+# allow access to the security key (only needed if the profile has nou2f)
+ignore nou2f
+
+caps.drop all
